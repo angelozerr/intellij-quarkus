@@ -188,9 +188,9 @@ public class MicroProfileForJavaAssert {
     public static void assertDiagnostics(List<Diagnostic> actual, List<Diagnostic> expected, boolean filter) {
         List<Diagnostic> received = actual;
         final boolean filterMessage;
-        if (expected != null && !expected.isEmpty()
-                && (expected.get(0).getMessage() == null || expected.get(0).getMessage().isEmpty())) {
-            filterMessage = true;
+        if (expected != null && !expected.isEmpty()) {
+            Either<String, MarkupContent> message = expected.get(0).getMessage();
+            filterMessage = message == null || (message.isLeft() && (message.getLeft() == null || message.getLeft().isEmpty()));
         } else {
             filterMessage = false;
         }
